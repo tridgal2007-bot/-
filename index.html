@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pedido de Namoro - Vitória & Matheus 💖</title>
+    
+    <!-- Tailwind CSS v4 Browser Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <style>
+      .font-sans {
+        font-family: "Montserrat", "Inter", ui-sans-serif, system-ui, sans-serif;
+      }
+      .font-handwritten {
+        font-family: "Caveat", cursive, sans-serif;
+      }
+      .font-serif {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+
+      .bg-romantic-gradient {
+        background-color: #FFF0F3;
+        background-image: linear-gradient(135deg, #FFF0F3 0%, #FFE5EC 50%, #FFD2DF 100%);
+      }
+
+      .bg-letter-paper {
+        background: radial-gradient(circle, #ffffff 0%, #FFFDF9 100%);
+        background-size: 100% 100%;
+      }
+
+      .text-artistic-burgundy {
+        color: #4A0E0E;
+      }
+
+      .shadow-artistic-premium {
+        box-shadow: 0 20px 50px rgba(244, 63, 94, 0.15);
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-15px) rotate(2deg); }
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+      .animate-heartbeat {
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        20% { transform: translate(-3px, 2px) rotate(-1deg); }
+        40% { transform: translate(2px, -1px) rotate(1deg); }
+        60% { transform: translate(-2px, -2px) rotate(-1deg); }
+        80% { transform: translate(3px, 1px) rotate(1deg); }
+      }
+      .animate-shake {
+        animation: shake 0.5s ease-in-out infinite;
+      }
+
+      .fade-in {
+        animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .scale-in {
+        animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+      @keyframes scaleIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      @keyframes heartExpand {
+        0% { transform: scale(0.1); opacity: 0; }
+        30% { transform: scale(1.5); opacity: 1; }
+        100% { transform: scale(60); opacity: 1; }
+      }
+      .transition-heart-expand {
+        animation: heartExpand 2s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+      }
+
+      @keyframes heartBurst {
+        0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+        100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+      }
+      .particle-heart {
+        animation: heartBurst 1.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+      }
+    </style>
+  </head>
+  <body class="relative min-h-screen bg-romantic-gradient text-artistic-burgundy flex flex-col justify-between overflow-x-hidden selection:bg-rose-200 selection:text-rose-900 font-sans">
+    
+    <!-- Artistic Flair Background blur blobs -->
+    <div class="absolute top-[-50px] left-[-50px] w-72 h-72 bg-[#FFD1DC] rounded-full mix-blend-multiply filter blur-3xl opacity-70 pointer-events-none z-0"></div>
+    <div class="absolute bottom-[-50px] right-[-50px] w-96 h-96 bg-[#FFB6C1] rounded-full mix-blend-multiply filter blur-3xl opacity-60 pointer-events-none z-0"></div>
+
+    <div class="absolute top-10 right-10 flex gap-4 pointer-events-none z-0">
+      <div class="w-8 h-8 rounded-full bg-rose-200/40 animate-pulse"></div>
+      <div class="w-4 h-4 rounded-full bg-rose-300/40"></div>
+    </div>
+
+    <div id="background-hearts-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0 select-none"></div>
+
+    <main class="flex-grow flex items-center justify-center relative z-10 py-6 md:py-12 w-full">
+      
+      <!-- SCREEN 1: ENVELOPE -->
+      <section id="screen-envelope" class="flex flex-col items-center justify-center min-h-[75vh] w-full px-4 relative">
+        <div class="text-center mb-10 max-w-md z-10 fade-in">
+          <span class="uppercase tracking-[0.3em] text-xs font-bold text-rose-400 block">
+            Um Convite Especial
+          </span>
+          <h1 class="text-5xl md:text-6xl font-serif italic mt-2 text-rose-800">
+            Para Vitória
+          </h1>
+          <p class="text-rose-900/60 font-sans text-sm mt-4 leading-relaxed px-4">
+            Não perca o link do site🙄🙄
+          </p>
+        </div>
+
+        <div id="envelope-wrapper" class="relative z-10 flex flex-col items-center justify-center cursor-pointer scale-in">
+          <div id="envelope" class="relative bg-white border border-rose-100 rounded-2xl shadow-2xl p-6 md:p-8 w-72 h-48 md:w-80 md:h-52 flex flex-col justify-between overflow-hidden bg-letter-paper animate-float hover:scale-105 hover:animate-shake transition-all duration-300">
+            <div class="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-rose-50/50 to-transparent pointer-events-none"></div>
+            
+            <div class="flex justify-between items-start">
+              <svg xmlns="http://www.w3.org/2000/svg" class="text-rose-200 w-8 h-8 stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span class="font-sans text-[10px] tracking-widest text-rose-400 font-semibold uppercase">
+                Para: Vi
+              </span>
+            </div>
+
+            <div class="flex flex-col items-center justify-center my-auto">
+              <div id="envelope-seal" class="w-14 h-14 rounded-full bg-rose-500 flex items-center justify-center shadow-lg relative z-20 hover:bg-rose-600 transition-colors animate-heartbeat">
+                <svg class="text-white w-7 h-7 fill-white" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-end">
+              <span class="font-handwritten text-2xl text-rose-500 font-semibold">
+                Com todo meu carinho
+              </span>
+              <div class="flex gap-1">
+                <span class="w-2 h-2 rounded-full bg-rose-200"></span>
+                <span class="w-2 h-2 rounded-full bg-rose-300"></span>
+                <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 text-rose-600 font-sans text-sm font-medium flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity">
+            <span>Clique na carta para abrir</span>
+            <span class="animate-bounce">→</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: LETTER -->
+      <section id="screen-letter" class="hidden flex-col items-center justify-center min-h-[85vh] w-full px-4 relative z-10 py-8">
+        <div class="w-full max-w-2xl bg-white rounded-3xl shadow-artistic-premium overflow-hidden border-t-8 border-rose-500 flex flex-col bg-letter-paper scale-in">
+          <div class="p-6 md:p-10 flex flex-col flex-grow">
+            <div class="flex flex-col items-center text-center mb-6 border-b border-rose-100 pb-5">
+              <div class="text-rose-500 mb-2 animate-bounce">
+                <svg class="w-10 h-10 fill-rose-500" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+              <h2 class="text-3xl md:text-4xl font-serif text-rose-950 tracking-tight">
+                Para Minha Querida Vitória
+              </h2>
+              <div class="flex items-center gap-2 mt-2">
+                <span class="h-[1px] w-8 bg-rose-200"></span>
+                <span class="font-handwritten text-2xl text-rose-500">Com muito carinho e amor</span>
+                <span class="h-[1px] w-8 bg-rose-200"></span>
+              </div>
+            </div>
+
+            <div class="text-gray-700 font-sans text-base leading-relaxed space-y-4 md:space-y-5 px-1 md:px-4">
+              <p>
+                Vi, desde que você entrou na minha vida, tudo ganhou mais brilho, leveza e cor. Seu jeito, seu sorriso, suas palavras e sua presença conseguiram fazer com que eu me sentisse o garoto mais sortudo do mundo.
+              </p>
+              <p>
+                Eu sei que nós somos jovens, eu tenho meus <strong class="text-rose-600">18 anos</strong> descobrindo o mundo, programando meus sonhos, e você tem <strong class="text-rose-600">16 anos</strong> brilhando de uma maneira única. E mesmo que existam opiniões externas, distâncias, ou que a sua mãe tenha lá as preocupações dela, meu sentimento por você é forte demais para ser abalado por qualquer coisa.
+              </p>
+              <p class="font-serif italic text-rose-950 font-medium text-lg text-center py-2 bg-rose-50/50 rounded-xl px-2">
+                "O amor não escolhe momento perfeito, ele cria o momento perfeito."
+              </p>
+              <p>
+                Quero estar ao seu lado para celebrar suas vitórias, te dar colo nas horas difíceis e construir momentos inesquecíveis. Eu prometo te proteger, te respeitar e te apoiar em cada detalhe da sua caminhada.
+              </p>
+              <p class="font-handwritten text-3xl text-rose-600 text-center font-bold mt-4 animate-pulse">
+                Vitória, quer namorar comigo?
+              </p>
+            </div>
+
+            <div id="no-error-box" class="hidden mt-6 p-4 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-3 text-rose-800 text-sm font-medium shadow-sm fade-in">
+              <div class="mt-0.5 text-rose-500 flex-shrink-0">
+                <svg class="w-5 h-5 fill-rose-500" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35zM12 5c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm1 10h-2v-4h2v4z" />
+                </svg>
+              </div>
+              <div class="flex-grow">
+                <p id="no-error-text" class="font-sans leading-relaxed"></p>
+                <p id="no-error-attempts" class="text-[10px] text-rose-400 mt-1 uppercase tracking-wide"></p>
+              </div>
+              <button id="close-error-btn" class="text-rose-400 hover:text-rose-600 transition-colors cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-rose-100 flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[80px]">
+              <button id="accept-yes-btn" class="px-8 py-4 bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 text-white rounded-full font-sans font-semibold text-lg shadow-xl shadow-rose-300/50 hover:shadow-rose-400/60 hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center gap-2 justify-center w-full sm:w-auto">
+                <svg class="w-5 h-5 fill-white animate-pulse" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+                <span>SIM, eu quero! 💖</span>
+              </button>
+
+              <button id="accept-no-btn" class="px-6 py-3 bg-gray-100 text-gray-500 rounded-full font-sans font-medium text-sm border border-gray-200 hover:bg-gray-200 hover:text-gray-700 transition-all cursor-pointer w-full sm:w-auto relative">
+                Não
+              </button>
+            </div>
+
+            <div class="mt-6 flex justify-between items-center text-xs text-rose-300 font-sans border-t border-rose-50 pt-4">
+              <span>De: Matheus</span>
+              <span>Para: Vitória</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: SUCCESS -->
+      <section id="screen-success" class="hidden flex-col items-center justify-center min-h-[90vh] w-full px-4 relative z-10 py-10 max-w-4xl mx-auto">
+        <div class="w-full bg-white rounded-3xl shadow-artistic-premium border-t-8 border-rose-500 overflow-hidden bg-letter-paper scale-in">
+          <div class="p-6 md:p-12 text-center">
+            <div class="relative flex justify-center mb-6">
+              <div class="w-24 h-24 rounded-full bg-rose-100 flex items-center justify-center text-rose-500 shadow-inner">
+                <svg class="w-12 h-12 fill-rose-500 text-rose-500 animate-heartbeat" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+            </div>
+
+            <span class="px-4 py-1.5 bg-rose-500 text-white rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block shadow-sm">
+              Oficialmente Namorando!
+            </span>
+            <h1 class="text-3xl md:text-5xl font-serif font-bold text-rose-950 leading-tight">
+              Vitória & Matheus
+            </h1>
+            <p class="mt-4 text-rose-600 font-handwritten text-3xl font-semibold max-w-md mx-auto">
+              "Nosso amor começou, e daqui em diante, escrevemos juntos o nosso próprio destino."
+            </p>
+
+            <!-- Compromisso -->
+            <div class="mt-8 p-6 md:p-8 bg-rose-50/70 border border-rose-200 rounded-2xl text-left max-w-2xl mx-auto shadow-sm relative overflow-hidden">
+              <p class="text-gray-700 text-sm md:text-base leading-relaxed">
+                Vi, eu quero te deixar uma coisa muito clara: <strong class="text-rose-700 font-semibold">Eu nunca, em hipótese alguma, vou abandonar você.</strong>
+              </p>
+              <p class="text-gray-700 text-sm md:text-base leading-relaxed mt-3">
+                Independentemente do que a sua mãe ou qualquer outra pessoa pense, o meu amor por você não depende da aprovação deles.
+              </p>
+            </div>
+
+            <!-- Bouquet -->
+            <div class="mt-12 p-6 md:p-8 bg-pink-50/50 border border-pink-100 rounded-2xl max-w-2xl mx-auto text-left shadow-inner">
+              <h3 class="text-lg font-serif font-bold text-pink-950 mb-4">Monte o seu buquê, Vitória! 🌸</h3>
+              <div id="bouquet-arena" class="min-h-[140px] bg-white border border-pink-100 rounded-xl p-4 flex flex-wrap items-center justify-center gap-3 relative shadow-inner overflow-hidden">
+                <span id="bouquet-empty-msg" class="text-gray-400 font-sans text-xs italic">Buquê vazio. Adicione flores abaixo!</span>
+              </div>
+
+              <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button onclick="addFlower('🌹', 'Rosa Vermelha', 'Amor Profundo')" class="p-2 bg-white hover:bg-pink-50 border border-pink-100 rounded-lg flex items-center gap-2 transition-colors cursor-pointer text-left">
+                  <span class="text-2xl">🌹</span>
+                  <div><p class="text-[11px] font-bold">Rosa Vermelha</p><p class="text-[9px] text-pink-500">Amor Profundo</p></div>
+                </button>
+                <button onclick="addFlower('🌷', 'Tulipa Rosa', 'Felicidade')" class="p-2 bg-white hover:bg-pink-50 border border-pink-100 rounded-lg flex items-center gap-2 transition-colors cursor-pointer text-left">
+                  <span class="text-2xl">🌷</span>
+                  <div><p class="text-[11px] font-bold">Tulipa Rosa</p><p class="text-[9px] text-pink-500">Felicidade</p></div>
+                </button>
+                <button onclick="addFlower('🌻', 'Girassol', 'Lealdade')" class="p-2 bg-white hover:bg-pink-50 border border-pink-100 rounded-lg flex items-center gap-2 transition-colors cursor-pointer text-left">
+                  <span class="text-2xl">🌻</span>
+                  <div><p class="text-[11px] font-bold">Girassol</p><p class="text-[9px] text-pink-500">Lealdade</p></div>
+                </button>
+                <button onclick="addFlower('🌸', 'Flor Cerejeira', 'Beleza')" class="p-2 bg-white hover:bg-pink-50 border border-pink-100 rounded-lg flex items-center gap-2 transition-colors cursor-pointer text-left">
+                  <span class="text-2xl">🌸</span>
+                  <div><p class="text-[11px] font-bold">Cerejeira</p><p class="text-[9px] text-pink-500">Beleza</p></div>
+                </button>
+              </div>
+
+              <div class="mt-3 flex justify-between items-center">
+                <button onclick="clearBouquet()" class="text-[10px] px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-500 font-sans rounded transition-colors cursor-pointer">
+                  Recomeçar Buquê
+                </button>
+                <p id="bouquet-status-msg" class="text-[10px] text-pink-500 font-sans"></p>
+              </div>
+            </div>
+
+            <!-- RECADO FORM (COM ENVIO PARA EMAIL) -->
+            <div class="mt-12 p-6 bg-white border border-rose-100 rounded-2xl max-w-2xl mx-auto text-left shadow-sm">
+              <h4 class="font-serif font-bold text-rose-950 mb-2 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-rose-500"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span>Deixe um recado para o Matheus</span>
+              </h4>
+              <p class="text-xs text-gray-500 mb-4">O recado será enviado diretamente para o meu email.</p>
+
+              <form id="wish-form" action="https://formspree.io/f/maqggezw" method="POST" class="flex flex-col sm:flex-row gap-2">
+                <input type="hidden" name="email" value="lokiatgardiano@gmail.com">
+                <input type="hidden" name="_subject" value="Recado da Vitória no Pedido de Namoro! 💖">
+                <input 
+                  type="text" 
+                  name="recado" 
+                  id="wish-input"
+                  placeholder="Ex: Te amo também, Matheus! Vamos juntos!"
+                  maxlength="300"
+                  required
+                  class="flex-grow px-4 py-2 border border-rose-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm font-sans text-gray-800"
+                />
+                <button type="submit" class="px-6 py-2 bg-rose-500 text-white rounded-xl text-sm font-semibold hover:bg-rose-600 transition-colors cursor-pointer">
+                  Enviar Recado
+                </button>
+              </form>
+
+              <div id="wish-success-box" class="hidden mt-4 p-4 bg-emerald-50 border border-emerald-100 rounded-xl flex items-start gap-3">
+                <span class="text-2xl">💌</span>
+                <div>
+                  <p class="text-xs text-emerald-800 font-bold font-sans">Recado enviado com sucesso!</p>
+                  <p id="wish-success-text" class="text-sm italic text-emerald-900 font-sans mt-1"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-12 flex justify-center items-center text-xs text-gray-400 font-sans gap-2">
+              <span>Desenvolvido com todo amor</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Transition Overlay -->
+    <div id="transition-overlay" class="hidden fixed inset-0 z-50 items-center justify-center bg-rose-50 pointer-events-none">
+      <div id="transition-giant-heart" class="text-red-500 absolute">
+        <svg class="w-16 h-16 fill-red-500" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </div>
+      <div id="transition-burst-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+      <div id="transition-sim-text" class="z-50 text-center font-serif text-3xl md:text-5xl text-white font-bold drop-shadow-lg opacity-0 transition-opacity duration-500">
+        SIM! ❤️
+      </div>
+    </div>
+
+    <footer class="relative z-10 w-full text-center pb-6 pt-2 px-4 border-t border-rose-100/30 bg-white/10 backdrop-blur-xs flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto text-xs text-rose-900/40 font-sans gap-2">
+      <div class="flex items-center gap-1">
+        <span>Criado para Vitória</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span>Desenvolvido com Puro HTML, JS & CSS</span>
+        <span>•</span>
+        <div class="flex items-center gap-0.5 text-rose-500">
+          <span>Amor Eterno</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Background Hearts
+      const heartsContainer = document.getElementById('background-hearts-container');
+      const colors = ['text-pink-300/30','text-pink-400/20','text-red-300/20','text-rose-300/25','text-rose-400/20','text-pink-500/10'];
+      
+      for (let i = 0; i < 16; i++) {
+        const heart = document.createElement('div');
+        const size = 15 + Math.random() * 30;
+        const left = Math.random() * 100;
+        const duration = 15 + Math.random() * 15;
+        const delay = Math.random() * 10;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        
+        heart.className = `absolute ${color} pointer-events-none select-none`;
+        heart.style.left = `${left}%`;
+        heart.style.width = `${size}px`;
+        heart.style.height = `${size}px`;
+        heart.style.bottom = `-50px`;
+        heart.style.opacity = '0';
+        heart.innerHTML = `<svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>`;
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+          heart.style.transition = `transform ${duration}s linear, opacity ${duration}s ease-in-out`;
+          requestAnimationFrame(() => {
+            heart.style.opacity = '0.8';
+            heart.style.transform = `translateY(-110vh) scale(1)`;
+          });
+          setInterval(() => {
+            heart.style.transition = 'none';
+            heart.style.opacity = '0';
+            heart.style.transform = 'translateY(0) scale(0.5)';
+            setTimeout(() => {
+              heart.style.transition = `transform ${duration}s linear, opacity ${duration}s ease-in-out`;
+              heart.style.opacity = '0.8';
+              heart.style.transform = `translateY(-110vh) scale(1)`;
+            }, 50);
+          }, duration * 1000);
+        }, delay * 1000);
+      }
+
+      // Navigation
+      const screenEnvelope = document.getElementById('screen-envelope');
+      const screenLetter = document.getElementById('screen-letter');
+      const screenSuccess = document.getElementById('screen-success');
+      const envelopeWrapper = document.getElementById('envelope-wrapper');
+
+      envelopeWrapper.addEventListener('click', () => {
+        screenEnvelope.classList.add('hidden');
+        screenLetter.classList.remove('hidden');
+      });
+
+      // No Button Logic
+      const noBtn = document.getElementById('accept-no-btn');
+      const errorBox = document.getElementById('no-error-box');
+      const errorText = document.getElementById('no-error-text');
+      const errorAttempts = document.getElementById('no-error-attempts');
+      const closeErrorBtn = document.getElementById('close-error-btn');
+      
+      const NO_MESSAGES = [
+        "Espere! Tem certeza disso? Acho que o seu dedo escorregou! 🧐",
+        "Erro 404: Opção 'Não' temporariamente indisponível no meu coração! 💔",
+        "Ué? O botão 'Não' tentou fugir, mas eu o recuperei. Tente de novo se tiver coragem! 🤖",
+        "Vitória, você sabia que dizer 'Não' causa um aquecimento global de sentimentos? 🌍🔥",
+        "Alerta do cupido: Ação altamente arriscada detectada! Pense bem! 🏹💘"
+      ];
+
+      let noIndex = 0;
+      let noCount = 0;
+
+      function triggerNoWarning() {
+        noCount++;
+        errorText.textContent = NO_MESSAGES[noIndex];
+        errorAttempts.textContent = `Tentativa de fuga nº ${noCount}`;
+        errorBox.classList.remove('hidden');
+        noIndex = (noIndex + 1) % NO_MESSAGES.length;
+        const randomX = (Math.random() - 0.5) * 200;
+        const randomY = (Math.random() - 0.5) * 120;
+        noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+      }
+
+      noBtn.addEventListener('click', triggerNoWarning);
+      closeErrorBtn.addEventListener('click', () => errorBox.classList.add('hidden'));
+
+      // Yes Button
+      const yesBtn = document.getElementById('accept-yes-btn');
+      const transitionOverlay = document.getElementById('transition-overlay');
+      const transitionGiantHeart = document.getElementById('transition-giant-heart');
+      const transitionBurstContainer = document.getElementById('transition-burst-container');
+      const transitionSimText = document.getElementById('transition-sim-text');
+
+      yesBtn.addEventListener('click', () => {
+        transitionOverlay.classList.remove('hidden');
+        transitionOverlay.classList.add('flex');
+        transitionGiantHeart.classList.add('transition-heart-expand');
+
+        setTimeout(() => {
+          transitionSimText.classList.remove('opacity-0');
+          transitionSimText.classList.add('opacity-100');
+        }, 500);
+
+        for (let j = 0; j < 40; j++) {
+          const particle = document.createElement('div');
+          const angle = (j / 40) * 360 * (Math.PI / 180);
+          const distance = 100 + Math.random() * 400;
+          const tx = Math.cos(angle) * distance;
+          const ty = Math.sin(angle) * distance;
+          const size = 15 + Math.random() * 25;
+
+          particle.className = 'absolute text-pink-400 particle-heart';
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+          particle.style.left = '50%';
+          particle.style.top = '50%';
+          particle.style.marginLeft = '-12px';
+          particle.style.marginTop = '-12px';
+          particle.style.setProperty('--tx', `${tx}px`);
+          particle.style.setProperty('--ty', `${ty}px`);
+          particle.innerHTML = `<svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>`;
+          transitionBurstContainer.appendChild(particle);
+        }
+
+        setTimeout(() => {
+          transitionOverlay.classList.remove('flex');
+          transitionOverlay.classList.add('hidden');
+          screenLetter.classList.add('hidden');
+          screenSuccess.classList.remove('hidden');
+        }, 2200);
+      });
+
+      // Bouquet
+      let bouquetList = [];
+      function addFlower(emoji) {
+        if (bouquetList.length >= 12) return;
+        bouquetList.push(emoji);
+        const bouquetArena = document.getElementById('bouquet-arena');
+        const emptyMsg = document.getElementById('bouquet-empty-msg');
+        emptyMsg.classList.add('hidden');
+
+        const flowerSpan = document.createElement('span');
+        flowerSpan.className = 'text-4xl filter drop-shadow cursor-default select-none inline-block transition-transform duration-300 hover:scale-130';
+        flowerSpan.textContent = emoji;
+        bouquetArena.appendChild(flowerSpan);
+      }
+
+      function clearBouquet() {
+        bouquetList = [];
+        const bouquetArena = document.getElementById('bouquet-arena');
+        const emptyMsg = document.getElementById('bouquet-empty-msg');
+        bouquetArena.innerHTML = '';
+        bouquetArena.appendChild(emptyMsg);
+        emptyMsg.classList.remove('hidden');
+      }
+
+      // Form Recado
+      const wishForm = document.getElementById('wish-form');
+      const wishInput = document.getElementById('wish-input');
+      const wishSuccessBox = document.getElementById('wish-success-box');
+      const wishSuccessText = document.getElementById('wish-success-text');
+
+      wishForm.addEventListener('submit', function() {
+        const msg = wishInput.value.trim();
+        if (msg) {
+          wishSuccessText.textContent = `"${msg}"`;
+          wishSuccessBox.classList.remove('hidden');
+        }
+      });
+    </script>
+  </body>
+</html>
